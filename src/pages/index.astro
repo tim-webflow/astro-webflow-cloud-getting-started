@@ -3,6 +3,9 @@ import Layout from '../layouts/Layout.astro';
 
 // Import DevLink components from "../../webflow/*"
 // import { ComponentName } from "../../webflow/ComponentName";
+
+const baseUrl = import.meta.env.BASE_URL;
+const assetsPrefix = import.meta.env.ASSETS_PREFIX;
 ---
 
 <Layout>
@@ -11,6 +14,12 @@ import Layout from '../layouts/Layout.astro';
       <div class="hero-content">
         <h1 class="hero-title">Welcome to Webflow Cloud</h1>
         <p class="hero-description">Your Astro project is ready. Start building and sync your Webflow components and design system.</p>
+        <dl class="env-vars">
+          <dt>BASE_URL</dt>
+          <dd><code>{baseUrl ?? '(unset)'}</code></dd>
+          <dt>ASSETS_PREFIX</dt>
+          <dd><code>{assetsPrefix ?? '(unset)'}</code></dd>
+        </dl>
         <div class="hero-cta">
           <a
             href="https://developers.webflow.com/data-clients/docs/getting-started"
@@ -50,6 +59,32 @@ import Layout from '../layouts/Layout.astro';
 
   .hero-description {
     margin-bottom: 1.5rem;
+  }
+
+  .env-vars {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 0.75rem;
+    row-gap: 0.25rem;
+    margin: 0 auto 1.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    text-align: left;
+    font-size: 0.9rem;
+  }
+
+  .env-vars dt {
+    font-weight: 600;
+  }
+
+  .env-vars dd {
+    margin: 0;
+  }
+
+  .env-vars code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    word-break: break-all;
   }
 
   .hero-cta {
